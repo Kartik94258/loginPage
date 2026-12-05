@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Open Afterglow, a photo journal of twilight landscapes and botanical details.">
+  <title>Sign in · Afterglow</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/fonts/dm-sans.woff" type="font/woff" crossorigin>
+  <link rel="preload" as="image" href="assets/pier.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <path id="blade" d="M15.1 2.1a14 14 0 0 1 12.2 5.5H15.7L11.5 15Z"/>
+      <symbol id="aperture" viewBox="0 0 32 32"><g fill="currentColor">
+        <use href="#blade"/><use href="#blade" transform="rotate(60 16 16)"/>
+        <use href="#blade" transform="rotate(120 16 16)"/><use href="#blade" transform="rotate(180 16 16)"/>
+        <use href="#blade" transform="rotate(240 16 16)"/><use href="#blade" transform="rotate(300 16 16)"/>
+      </g></symbol>
+      <symbol id="grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.3"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.3"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.3"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.3"/></symbol>
+      <symbol id="frames" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="14" height="14" rx="2.4"/><path d="M16.5 3.5h-11a2 2 0 0 0-2 2v11"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M19.2 10.3c0 5-7.2 10.3-7.2 10.3S4.8 15.3 4.8 10.3a7.2 7.2 0 1 1 14.4 0Z"/><circle cx="12" cy="10.3" r="2.4"/></symbol>
+      <symbol id="prev" viewBox="0 0 24 24"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="3"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.8"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2.5"/></symbol>
+      <symbol id="eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+      <symbol id="eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18m-11-15c.6-.2 1.3-.3 2-.3 6 0 9.5 6.3 9.5 6.3a17.5 17.5 0 0 1-2.9 3.6m-3.1 2.1a9 9 0 0 1-3.5.8c-6 0-9.5-6.5-9.5-6.5a16 16 0 0 1 3.6-4.2"/></symbol>
+      <symbol id="key" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="4.7"/><path d="M13.2 12H21m-2.7 0v3m-2-3v2"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header page-width">
+    <div class="brand" aria-label="Afterglow"><svg class="brand-mark" aria-hidden="true"><use href="#aperture"/></svg><span>afterglow</span></div>
+    <button class="gallery-link" type="button" data-open-gallery><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>View gallery</button>
+  </header>
+
+  <main class="layout page-width">
+    <section class="auth-panel" aria-labelledby="login-title">
+      <div id="sign-in">
+        <h1 id="login-title">Welcome <em>back.</em></h1>
+        <p class="intro">Sign in to your Afterglow photo journal.</p>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">Email address</label>
+            <div class="input-wrap">
+              <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
+              <input id="email" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com" autocapitalize="none" spellcheck="false" aria-describedby="email-error" required>
+            </div>
+            <p class="error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+              <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="password-error" required>
+              <button id="show-password" class="input-action" type="button" aria-label="Show password" title="Show password"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg></button>
+            </div>
+            <p class="error" id="password-error"></p>
+          </div>
+          <div class="form-options">
+            <label class="checkbox"><input id="remember" type="checkbox"><span>Remember email</span></label>
+            <button class="text-button" type="button" id="login-help">Login help</button>
+          </div>
+          <p class="form-status" id="form-status" role="status"></p>
+          <button type="submit" class="primary" id="submit-login">Sign in</button>
+        </form>
+        <div class="divider"><span>or</span></div>
+        <button class="secondary" id="fill-demo" type="button"><svg class="icon" aria-hidden="true"><use href="#key"/></svg>Use demo details</button>
+        <p class="preview-note">This preview uses a sample account.</p>
+        <noscript><p>Enable JavaScript to try the demo login and browse the gallery.</p></noscript>
+      </div>
+
+      <div id="journal" hidden>
+        <h1 id="journal-title" tabindex="-1">Your <em>journal.</em></h1>
+        <p class="intro">You're signed in to the demo account. Select a frame to view it up close.</p>
+        <div class="journal-grid" id="journal-grid" aria-label="Your photographs"></div>
+        <button type="button" class="secondary" id="sign-out">Sign out</button>
+      </div>
+    </section>
+
+    <section class="showcase" id="showcase" aria-label="The daily edit" aria-roledescription="carousel">
+      <div class="backdrops" aria-hidden="true"></div>
+      <div class="stage-shade" aria-hidden="true"></div>
+      <div class="stage-grain" aria-hidden="true"></div>
+      <div class="stage-head">
+        <h2><svg class="icon" aria-hidden="true"><use href="#frames"/></svg>The daily edit</h2>
+        <button class="glass-button motion-toggle" type="button" aria-label="Pause gallery motion" title="Pause gallery motion"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+      </div>
+
+      <div class="deck-space">
+        <div class="tilt-layer">
+          <button type="button" class="deck" aria-label="View Strahan at dusk. Use left and right arrow keys to browse.">
+            <span class="photo-print" data-depth="0" data-location="Paul Carmona">
+              <img src="assets/pier.jpg" alt="A timber pier stretches into still water beneath a peach twilight sky." width="640" height="640" fetchpriority="high" draggable="false">
+              <span class="print-caption"><span>Strahan at dusk</span><svg aria-hidden="true"><use href="#aperture"/></svg></span>
+            </span>
+            <span class="photo-print" data-depth="1" data-location="Benjamin Voros">
+              <img src="assets/dolomites.jpg" alt="Jagged limestone towers rising against a cool alpine sky." width="640" height="640" draggable="false">
+              <span class="print-caption"><span>Alpine stillness</span><svg aria-hidden="true"><use href="#aperture"/></svg></span>
+            </span>
+            <span class="photo-print" data-depth="2" data-location="TJ Holowaychuk">
+              <img src="assets/petals.jpg" alt="A pink dahlia against a deep purple background." width="640" height="640" draggable="false">
+              <span class="print-caption"><span>Petal study</span><svg aria-hidden="true"><use href="#aperture"/></svg></span>
+            </span>
+            <span class="photo-print" data-depth="3" data-location="Martin Adams">
+              <img src="assets/sunlit.jpg" alt="Sunlight catches golden pointed leaves against a pale blue sky." width="640" height="640" draggable="false">
+              <span class="print-caption"><span>Sunlit gold</span><svg aria-hidden="true"><use href="#aperture"/></svg></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stage-foot">
+        <div class="stage-caption">
+          <p class="frame-count"><span id="frame-index">01</span> / 04</p>
+          <p class="location"><svg class="icon" aria-hidden="true"><use href="#aperture"/></svg><span id="location">Paul Carmona</span></p>
+        </div>
+        <div class="frame-controls">
+          <button class="glass-button" type="button" aria-label="Previous photograph" data-step="-1"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
+          <button class="glass-button" type="button" aria-label="Next photograph" data-step="1"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+        <div class="film-progress" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      </div>
+      <span class="sr-only" id="gallery-announcement" aria-live="polite"></span>
+    </section>
+  </main>
+
+  <footer class="page-footer page-width">
+    <span>© 2026 Afterglow</span>
+    <button type="button" id="about">About this demo</button>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head"><span>The daily edit</span><button type="button" class="glass-button" data-close aria-label="Close gallery" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="viewer-frame"><img id="viewer-photo" alt=""></div>
+    <div class="viewer-meta">
+      <div aria-live="polite" aria-atomic="true"><h2 id="viewer-title"></h2><p id="viewer-location"></p></div>
+      <div class="frame-controls">
+        <button type="button" class="glass-button" data-step="-1" aria-label="Previous photograph"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
+        <button type="button" class="glass-button" data-step="1" aria-label="Next photograph"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+    </div>
+    <div class="thumbnails" id="thumbnails" aria-label="Choose a photograph"></div>
+  </dialog>
+
+  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+    <div class="help-heading"><svg class="help-mark" aria-hidden="true"><use href="#aperture"/></svg><button class="input-action" type="button" data-close aria-label="Close login help" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+    <h2 id="help-title">Demo account</h2>
+    <p>Use these sample details to open the photo journal. The login runs in your browser.</p>
+    <dl><dt>Email address</dt><dd id="demo-email"></dd><dt>Password</dt><dd id="demo-password"></dd></dl>
+    <button class="primary" id="help-fill" type="button">Use these details</button>
+  </dialog>
+</body>
+</html>
